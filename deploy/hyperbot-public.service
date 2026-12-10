@@ -1,0 +1,50 @@
+[Unit]
+Description=Hyperliquid Telegram trading bot - public multi-user edition (long-polling, no inbound port)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hyperbot-public
+Group=hyperbot-public
+# Optional kill-switch / status directory shared with an operator tool (group hbpubctl, mode 2770)
+SupplementaryGroups=hbpubctl
+ReadWritePaths=/var/lib/hyperbot-public-ctl
+# Secrets stay root:root 600 in /etc/hyperbot-public; systemd hands read-only copies to this service only
+LoadCredential=telegram-token.txt:/etc/hyperbot-public/telegram-token.txt
+LoadCredential=master.key:/etc/hyperbot-public/master.key
+LoadCredential=config.json:/etc/hyperbot-public/config.json
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/hyperbot-public/venv/bin/python /opt/hyperbot-public/hyperbot_public.py
+WorkingDirectory=/var/lib/hyperbot-public
+StateDirectory=hyperbot-public
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

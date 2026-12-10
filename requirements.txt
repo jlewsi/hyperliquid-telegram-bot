@@ -1,0 +1,4 @@
+hyperliquid-python-sdk==0.24.1
+eth-account>=0.13
+cryptography>=42
+requests>=2.31

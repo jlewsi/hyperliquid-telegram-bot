@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily hyperbot-public recap
+
+[Timer]
+# Edit the time zone to yours
+OnCalendar=*-*-* 03:10:00 America/New_York
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

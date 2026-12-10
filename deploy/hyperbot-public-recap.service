@@ -1,0 +1,40 @@
+[Unit]
+Description=Daily recap of hyperbot-public activity to the operator (skips days with no activity)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=hyperbot-public
+Group=hyperbot-public
+# Token of the bot that sends the recap (can be a separate operator bot) + the same config.json
+LoadCredential=recap-telegram-token.txt:/etc/hyperbot-public/recap-telegram-token.txt
+LoadCredential=config.json:/etc/hyperbot-public/config.json
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/hyperbot-public/venv/bin/python /opt/hyperbot-public/recap.py
+WorkingDirectory=/var/lib/hyperbot-public
+StateDirectory=hyperbot-public
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+CapabilityBoundingSet=
+AmbientCapabilities=

@@ -1,0 +1,21 @@
+# secrets
+*.key
+*token*
+.env
+.env.*
+config.json
+# data / logs
+*.db
+*.db-journal
+*.sqlite*
+*.log
+logs/
+activity/
+*.jsonl
+# python
+venv/
+.venv/
+__pycache__/
+*.pyc
+# backups
+*.bak*

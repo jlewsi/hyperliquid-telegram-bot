@@ -1,0 +1,15 @@
+{
+  "operator_telegram_id": 123456789,
+  "operator_name": "YOUR NAME",
+  "max_users": 500,
+  "user_cmds_per_min": 20,
+  "user_orders_per_min": 5,
+  "global_orders_per_min": 60,
+  "default_network": "mainnet",
+  "allow_testnet": true,
+  "disabled_flag_path": "/var/lib/hyperbot-public-ctl/disabled",
+  "status_path": "/var/lib/hyperbot-public-ctl/status.json",
+  "activity_retention_days": 30,
+  "timezone": "UTC",
+  "recap_chat_id": null
+}
